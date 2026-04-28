@@ -1,0 +1,17 @@
+[Unit]
+Description=FTP Web File Manager
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/ftp-web-manager
+Environment=FTP_ROOT=/var/ftp
+Environment=LISTEN_PORT=8080
+Environment=MAX_UPLOAD_SIZE=500
+ExecStart=/usr/local/bin/python3 /opt/ftp-web-manager/main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
